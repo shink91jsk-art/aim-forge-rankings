@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co http://localhost:54321; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Aim Forge Rankings</title>
+<meta name="description" content="Global rankings for Aim Forge, the aim trainer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./"><span id="logo"></span><span><b>Aim Forge</b><small>Global Rankings</small></span></a>
+    <span id="updated" class="muted small"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Who has the best aim?</h1>
+    <p class="muted">Every ranked benchmark played in Aim Forge uploads here automatically. Overall RP is the average across all 11 benchmarks, using each drill's best difficulty.</p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+  <section class="dist card" id="dist"></section>
+
+  <section class="card board">
+    <div class="board-bar">
+      <label for="filter" class="sr">Leaderboard</label>
+      <select id="filter"></select>
+      <label for="search" class="sr">Find a player</label>
+      <input id="search" type="search" placeholder="Find a player" autocomplete="off">
+      <span id="count" class="muted small"></span>
+    </div>
+    <div id="board" class="lb-wrap"><div class="lb-empty">Loading rankings…</div></div>
+  </section>
+
+  <section class="card how">
+    <h2>How rankings work</h2>
+    <ul>
+      <li><b>12 tiers</b>, Spark to Forged III. Each benchmark gives 100 RP per tier plus progress toward the next, up to 1,300 RP.</li>
+      <li><b>Your overall rank</b> is the highest tier that 6 of the 11 benchmarks have reached.</li>
+      <li><b>Difficulty matters:</b> Easy tops out at Emerald and Normal at Gold; Hard and Insane reach Forged III.</li>
+      <li><b>Fair play:</b> impossible scores are refused by the server and the admin can remove cheaters.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="player" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <button id="close" class="close" aria-label="Close">×</button>
+    <div id="playerBody"></div>
+  </div>
+</div>
+
+<footer class="wrap foot muted small">Aim Forge rankings · Data refreshes every 60 seconds</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
